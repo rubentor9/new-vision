@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Visão Noturna IA - Multi Modo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bibliotecas (HTTPS) -->
+  <script async src="https://docs.opencv.org/4.7.0/opencv.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.16.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.2"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+
+    <!-- Gate (iOS exige gesto do utilizador) -->
+    <div id="gate">
+      <button id="startBtn">Iniciar câmara</button>
+      <div class="tip">No iPhone usa HTTPS (ou localhost) e depois toca em “Iniciar câmara”.</div>
+    </div>
+
+    <!-- Painel UI -->
+    <div id="ui" style="display:none;">
+      <label>Modo:
+        <select id="mode">
+          <option value="edges">Bordas (rápido)</option>
+          <option value="person">Pessoa (AI)</option>
+          <option value="objects">Objetos (AI)</option>
+          <option value="screen">Ecrã (auto)</option>
+          <option value="screenPro">Ecrã (pro)</option>
+          <option value="screenHough">Ecrã (Hough)</option>
+          <option value="off">Desligado</option>
+        </select>
+      </label>
+
+      <label><input type="checkbox" id="auto" checked> Auto</label>
+      <label><input type="checkbox" id="stab" checked> Estabilizar</label>
+      <label><input type="checkbox" id="antifl" checked> Anti-flicker</label>
+
+      <label>Brilho <input type="range" id="br" min="0.1" max="3" step="0.05" value="1.6"></label>
+      <label>Gamma <input type="range" id="gm" min="0.5" max="2" step="0.05" value="1.2"></label>
+      <label>Contraste <input type="range" id="ct" min="0.5" max="2" step="0.05" value="1.2"></label>
+      <label>Denoise <input type="range" id="dn" min="0" max="1" step="0.05" value="0.15"></label>
+
+      <label>CannyLo <input type="range" id="cLo" min="10" max="150" step="5" value="60"></label>
+      <label>CannyHi <input type="range" id="cHi" min="50" max="250" step="5" value="150"></label>
+      <label>Área% <input type="range" id="aMin" min="5" max="80" step="1" value="20"></label>
+      <label>AR min <input type="range" id="arMin" min="0.5" max="2.5" step="0.05" value="0.7"></label>
+      <label>AR max <input type="range" id="arMax" min="0.8" max="4.0" step="0.05" value="2.2"></label>
+
+      <div id="status">FPS: <span id="fps">0</span> | Confiança: <span id="conf">0</span></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
